@@ -21,9 +21,20 @@ interface StateView<State> {
 
 Помимо этого ViewController является ``LifecycleEventObserver`` для View, другими словами он знает про жизненый цикл View. Что нам это дает? Самое главное - это подписка на Store при создании и возобновлении View (create/resume). Когда наступает событие onPause у View, ViewController отписывается от Store. Таким образом, у нас не произойдет ошибки, если не ожидается, что View должна обновляться из-за смены состояния. При возобновлении (onResume), ViewController заново подпишется на Store и обновит View в соответствии с последним состоянием, которое может измениться в то время пока View находится в onPause. Если View разрушится (onDestroy), то ViewController отпишется от Store, и пошлет ему команду закрыть все подписки на Action и их обработку, таким образом Store больше не будет обрабатывать логику и не сменит состояние.
 
+Для обработки жизненного цикла ViewController необходимо зарегистрировать
+
+```
+private val viewController by viewControllers<ExampleViewController>()
+
+override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    registerViewController(viewController)
+}
+```
+
 ## Jetpack Compose
 
-Отличается отсутствием интерфейса `StateView`, `@Composable fun renderState` вызывается сразу в compose контексте и возвращает ComposeState<State>. Наличие контекста позволяет обработать состояния жизненного цикла `@Composable` элемента
+Отличается отсутствием регистрации и интерфейса `StateView`, `@Composable fun renderState` вызывается сразу в compose контексте и возвращает ComposeState<State>. Наличие контекста позволяет обработать состояния жизненного цикла `@Composable` элемента
 
 ## Events
 
