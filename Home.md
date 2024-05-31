@@ -2,7 +2,7 @@
 ## Download
 Library is distributed through JitPack
 
-### Add repository in the root build.gradle
+#### Add repository in the root build.gradle
 ```
 allprojects {
  repositories {
@@ -11,7 +11,7 @@ allprojects {
 }
 ```
 
-### Add required modules:
+#### Add required modules:
 * Store coroutines - kotlin + Coroutines Flow store implementation
 
 `implementation 'com.github.FabitMobile.udf:store-coroutines:{latest-version}'`
